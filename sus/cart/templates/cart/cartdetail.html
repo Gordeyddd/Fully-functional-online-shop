@@ -1,0 +1,31 @@
+{% extends 'main/main.html' %}
+{% load humanize %}
+{% block categorys %}
+{% endblock %}
+
+{% block info %}
+<h1 style="text-align: center; color: white">Корзина</h1>
+
+{% for i in cartitems %}
+<div class="container1">
+    <img style="max-height: 150px; width: 150px; border-radius: 10%" src="{{i.item.img.url}}" alt="{{i.item.name}}">
+    <div class="info">
+        <h2>{{i.item.name}}</h2>
+        <h2 class="price">Цена: {{ i.item.price }} lei</h2>
+        <p>Итого: {{ i.total|floatformat:2|intcomma:" " }} lei</p>
+        <div class="quantity-box">
+            <a href="{% url 'subfromcart' i.item.id %}" class="qty-btn">−</a>
+            <span class="qty-number">{{ i.quantity }}</span>
+            <a href="{% url 'addtocart' i.item.id %}" class="qty-btn">+</a>
+        </div>
+    </div>
+    <div style="padding-top: 148px">
+    <a class="button1" href="{% url 'main2' i.item.slug %}">Осмотреть</a>
+    <a style="margin-left: 20px" class="button1" href="{% url 'delfromcart' i.item.id %}">Удалить</a>
+    </div>
+</div>
+{% endfor %}
+
+<h2 style="text-align: center; color: white">Итого: {{ cart.totalprice|floatformat:2|intcomma:" " }} lei</h2>
+
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'main/main.html' %}
+{% block categorys %}
+<div class="burger" onclick="toggleMenu()">📂 Категория: {{mycat.name}}</div>
+
+<div style="width: 50%; margin: 0 auto;" class="bl75" id="categories">
+  <a style="width: 60%; height: 30px; display: flex; align-items: center; margin: 0 auto;" class="button1" href="/">Все 🌐</a>
+  {% for i in cats %}
+  <a style="width: 60%; height: 30px; display: flex; align-items: center; margin: 0 auto;" class="button1" href="{{i.slug}}">{{i}}</a>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'main/main.html' %}
+
+{% block categorys %}
+{% endblock %}
+
+{% block info %}
+<div class="feat">
+{% for j in product.features.all %}
+<h3>#{{ j.name }}</h3>
+{% endfor %}
+</div>
+
+<div class="container">
+  <img class="img" src="{{ product.img.url }}" alt="{{ product.name }}">
+  <div class="info">
+    <h1 class="title">{{ product.name }}</h1>
+    <h3 class="desc">{{ product.desc }}</h3>
+
+    <div class="category">
+      <h2>Категория: {{ product.category }}</h2>
+      <table class="specs-table">
+        <tbody>
+          {% for i in specs %}
+            <tr>
+              <td class="spec-key">{{ i.0 }}</td>
+              <td class="spec-value">{{ i.1 }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <h2 class="price">Цена: {{ product.price }} lei</h2>
+    <div style="margin: 40px 0">
+    <a class="button1" href="{% url 'addtocart' product.id %}">В корзину</a>
+    <a style="margin-left: 20px" class="button1" href="/">В вишлист</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
